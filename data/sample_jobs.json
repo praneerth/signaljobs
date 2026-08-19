@@ -1,0 +1,38 @@
+[
+  {
+    "id": "sample-remotive",
+    "title": "Frontend Engineer",
+    "company": "Demo Company",
+    "location": "Remote",
+    "category": "Software Development",
+    "published": "2026-08-18T10:00:00+00:00",
+    "url": "https://remotive.com/",
+    "description": "Fallback example shown only when live sources and cached data are unavailable.",
+    "source": "Remotive",
+    "remote": true
+  },
+  {
+    "id": "sample-arbeitnow",
+    "title": "Product Designer",
+    "company": "Demo Studio",
+    "location": "Germany",
+    "category": "Design",
+    "published": "2026-08-17T10:00:00+00:00",
+    "url": "https://www.arbeitnow.com/",
+    "description": "Fallback example clearly labeled by degraded pipeline state.",
+    "source": "Arbeitnow",
+    "remote": false
+  },
+  {
+    "id": "sample-remoteok",
+    "title": "Data Analyst",
+    "company": "Demo Analytics",
+    "location": "Remote",
+    "category": "Data",
+    "published": "2026-08-16T10:00:00+00:00",
+    "url": "https://remoteok.com/",
+    "description": "Fallback example used to keep the interface demonstrable without pretending data is live.",
+    "source": "Remote OK",
+    "remote": true
+  }
+]

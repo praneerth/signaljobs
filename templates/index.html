@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="SignalJobs — a clean multi-source job discovery experience.">
+  <title>SignalJobs — Find your next role</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell nav">
+      <a class="brand" href="/" aria-label="SignalJobs home">
+        <span class="brand-icon">S</span>
+        <span>SignalJobs</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#jobs">Jobs</a>
+        <a href="#how">How it works</a>
+        <a href="/api/health">System health</a>
+      </nav>
+
+      <button id="themeBtn" class="theme-btn" aria-label="Toggle dark mode">◐</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero shell">
+      <div class="hero-main">
+        <div class="eyebrow"><span></span> Multi-source job search</div>
+        <h1>Find a role worth <em>opening.</em></h1>
+        <p class="hero-copy">
+          Fresh opportunities from public job feeds, organized into one simple,
+          searchable place. When a role interests you, continue on the original job website.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn primary" href="#jobs">Browse jobs</a>
+          <button id="refreshBtn" class="btn secondary">
+            <span class="refresh-icon">↻</span>
+            Refresh sources
+          </button>
+        </div>
+
+        <div id="sourceStrip" class="source-strip"></div>
+      </div>
+
+      <aside class="summary-card">
+        <div class="summary-top">
+          <span>Current feed</span>
+          <span id="overallStatus" class="status-pill">Checking</span>
+        </div>
+        <div id="jobTotal" class="summary-number">—</div>
+        <p>jobs available across connected sources</p>
+
+        <div class="summary-grid">
+          <div>
+            <span>Sources</span>
+            <strong>3</strong>
+          </div>
+          <div>
+            <span>Apply</span>
+            <strong>Original site</strong>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="jobs" class="jobs-section shell">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span></span> Opportunities</p>
+          <h2>Latest jobs</h2>
+        </div>
+        <p>
+          Search across Remotive, Arbeitnow and Remote OK.
+          Each listing opens its original source in a new tab.
+        </p>
+      </div>
+
+      <div class="toolbar">
+        <label class="search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m21 21-4.3-4.3m2.3-5.2a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z"/>
+          </svg>
+          <input id="searchInput" type="search" placeholder="Search role, company, skill or location">
+        </label>
+
+        <div class="source-filters">
+          <button class="filter active" data-source="all">All</button>
+          <button class="filter" data-source="Remotive">Remotive</button>
+          <button class="filter" data-source="Arbeitnow">Arbeitnow</button>
+          <button class="filter" data-source="Remote OK">Remote OK</button>
+        </div>
+      </div>
+
+      <div id="warningBox" class="warning hidden"></div>
+      <div id="jobsGrid" class="jobs-grid" aria-live="polite"></div>
+
+      <div id="emptyState" class="empty hidden">
+        <div>⌕</div>
+        <h3>No matching jobs</h3>
+        <p>Try a broader search or switch back to all sources.</p>
+      </div>
+
+      <div class="load-more-wrap">
+        <button id="loadMoreBtn" class="load-more">Show more jobs</button>
+      </div>
+    </section>
+
+    <section id="how" class="how-section shell">
+      <div class="section-heading compact">
+        <div>
+          <p class="eyebrow"><span></span> Simple architecture</p>
+          <h2>Built to stay useful.</h2>
+        </div>
+      </div>
+
+      <div class="steps">
+        <article>
+          <span>01</span>
+          <h3>Fetch</h3>
+          <p>Read public job feeds with finite timeouts and bounded retries.</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h3>Normalize</h3>
+          <p>Convert each source into the same clean internal job format.</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h3>Cache</h3>
+          <p>Keep last-known-good data when a source is temporarily unavailable.</p>
+        </article>
+        <article>
+          <span>04</span>
+          <h3>Redirect</h3>
+          <p>Open the original listing when the user wants to continue.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer shell">
+    <div class="footer-brand">
+      <span class="brand-icon small">S</span>
+      <strong>SignalJobs</strong>
+    </div>
+    <p>
+      Jobs sourced from
+      <a href="https://remotive.com/" target="_blank" rel="noopener">Remotive</a>,
+      <a href="https://www.arbeitnow.com/" target="_blank" rel="noopener">Arbeitnow</a>
+      and <a href="https://remoteok.com/" target="_blank" rel="noopener">Remote OK</a>.
+    </p>
+  </footer>
+
+  <script>window.__INITIAL_STATE__ = {{ initial_state | tojson }};</script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
